@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: opi-consensus-leader-election-subscribers-1779965772767888088
+spec:
+  clusterIP: None
+  selector:
+    app: ocorapi-node-consensus-leader-election-subscribers
+  ports:
+  - port: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ocorapi-deployment-consensus-leader-election-subscribers
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: ocorapi-node-consensus-leader-election-subscribers
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: ocorapi-node-consensus-leader-election-subscribers
+    spec:
+      subdomain: opi-consensus-leader-election-subscribers-1779965772767888088
+      containers:
+      - name: ocora-pi-app
+        image: DOCKER-ACCOUNT/subscribers-x86:v5.0
+        env:
+        - name: OCORAPI_ACTOR_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: OCORAPI_ACTOR_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: OCORAPI_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace

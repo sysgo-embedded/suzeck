@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: subscribers-service
+spec:
+  clusterIP: None # Headless Service
+  publishNotReadyAddresses: true
+  selector:
+    app: ocora-subscriber-node
+  ports:
+  - port: 80
+    name: http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: subscribers-node
+spec:
+  # This MUST match the metadata.name of the Headless Service above
+  serviceName: "subscribers-service" 
+  replicas: 5
+  selector:
+    matchLabels:
+      app: ocora-subscriber-node
+  template:
+    metadata:
+      labels:
+        app: ocora-subscriber-node
+    spec:
+      # ─────────────────────────────────────────────────────────
+      # INIT CONTAINER: Holds the boot process until DNS is up
+      # ─────────────────────────────────────────────────────────
+      initContainers:
+      - name: wait-for-dns
+        image: busybox:1.28
+        command:
+        - sh
+        - -c
+        - |
+          echo "Waiting for subscribers-service DNS to become available..."
+          until nslookup subscribers-service; do
+            echo "DNS not ready yet. Retrying in 2 seconds..."
+            sleep 2
+          done
+          echo "DNS is up! Proceeding to launch application..."
+      containers:
+      - name: ocora-pi-app
+        image: DOCKER-ACCOUNT/subscribers-x86:v40.0
+        env:
+        - name: OCORAPI_ACTOR_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: OCORAPI_ACTOR_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: OCORAPI_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace

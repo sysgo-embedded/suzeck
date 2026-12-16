@@ -1,0 +1,14 @@
+// Generated from OCORA application manifest. Do not edit manually.
+
+#include "FlowMessageHeader.idl"
+
+module signal_entrance {
+  @final
+  @topic
+  struct Message {
+    @key OCORA::Flow::FlowMessageHeader header;
+    boolean signal_state_entrance;
+    string signal_id;
+  };
+  typedef sequence<Message> MessageSeq;
+};

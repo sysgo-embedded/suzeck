@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ocorapi-deployment-consensus_leader_election-publisher
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ocorapi-node-consensus_leader_election-publisher
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: ocorapi-node-consensus_leader_election-publisher
+    spec:
+      containers:
+      - name: ocora-pi-app
+        image: DOCKER-ACCOUNT/publisher:v1.0
+        env:
+        - name: OCORAPI_ACTOR_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: OCORAPI_ACTOR_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: OCORAPI_K8S_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace

@@ -1,0 +1,13 @@
+// Generated from OCORA application manifest. Do not edit manually.
+#include <FlowMessageHeader.idl>
+
+module channel_3to1 {
+  @final
+  @topic
+  struct Message {
+    @key OCORA::Flow::FlowMessageHeader header;
+    long counter;
+    string axle_id;
+  };
+  typedef sequence<Message> MessageSeq;
+};

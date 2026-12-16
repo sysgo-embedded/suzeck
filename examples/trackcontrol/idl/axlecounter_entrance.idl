@@ -1,0 +1,14 @@
+// Generated from OCORA application manifest. Do not edit manually.
+
+#include "FlowMessageHeader.idl"
+
+module axlecounter_entrance {
+  @final
+  @topic
+  struct Message {
+    @key OCORA::Flow::FlowMessageHeader header;
+    boolean counter_entrance;
+    string axle_id;
+  };
+  typedef sequence<Message> MessageSeq;
+};

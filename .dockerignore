@@ -1,0 +1,28 @@
+# Ignore version control
+.git
+.gitignore
+
+# Ignore local build artifacts (VERY IMPORTANT)
+# This prevents absolute paths from your laptop leaking in
+**/CMakeCache.txt
+**/CMakeFiles/
+**/Makefile
+**/cmake_install.cmake
+**/*.o
+**/*.so
+**/*.a
+**/CMD.md
+**/README.md
+**/run.sh
+
+# Ignore the "other" folders you don't need
+# Replace these with your actual folder names
+/_old
+/.vscode
+/build
+/docs
+/schema
+/scripts
+
+# Ignore the Dockerfile itself (optional)
+#tests/test1/Dockerfile

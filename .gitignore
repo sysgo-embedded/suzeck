@@ -1,0 +1,14 @@
+_old/*
+__pycache__/*
+*.pyc
+*.pyo
+*.pyd
+**/build/
+**/install/
+install/*
+build/*
+build-x86_64/*
+build-aarch64/*
+.vscode/*
+examples/trackcontrol/build/*
+CMD.md

@@ -1,0 +1,42 @@
+{
+  "application": "flow-voting-consensus",
+  "version": "1.0",
+  "docker_account": "DOCKER-ACCOUNT",
+  "actors": [
+    {
+      "name": "senders",
+      "safety_level": "sil4",
+      "replicas": 3,
+      "hearbeat_periodicity": 100,
+      "variables": {
+        "count_entrance": "integer"
+      }
+    },
+    {
+      "name": "receiver",
+      "safety_level": "sil4",
+      "replicas": 1,
+      "hearbeat_periodicity": 100,
+      "variables": {
+        "count_exit": "integer"
+      }
+    }    
+  ],
+  "flows": [
+    {
+      "name": "channel_sensor",
+      "type": "PubSub",
+      "publishers": ["senders"],
+      "subscribers": ["receiver"],
+      "voting": true,
+      "moon": { "m": 2, "n": 3 },
+      "message_delivery": "AtLeastOnce",
+      "maximum_message_delivery_time_ms": 100,
+      "inform_requestor_about_exceeded_delivery_time": false,
+      "message": {
+        "counter": "integer",
+        "axle_id": "string"
+      }
+    }
+  ]
+}

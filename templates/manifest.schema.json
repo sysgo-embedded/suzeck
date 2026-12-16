@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Application Configuration Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "application",
+    "version",
+    "docker_account",
+    "actors"
+  ],
+  "properties": {
+    "application": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Application name."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.[0-9]+)*$",
+      "description": "Semantic version string, e.g., '0.1' or '1.2.3'."
+    },
+    "docker_account": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Docker account."
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "description": "List of actor definitions.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "safety_level",
+          "replicas",
+          "hearbeat_periodicity",
+          "variables"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Actor name."
+          },
+          "safety_level": {
+            "type": "string",
+            "enum": [
+              "sil4",
+              "sil3",
+              "sil2",
+              "sil1"
+            ],
+            "description": "Safety level classification."
+          },
+          "replicas": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of replicas for this actor (>=1)."
+          },
+          "hearbeat_periodicity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Heartbeat periodicity in milliseconds (>=1). NOTE: key spelled as in sample."
+          },
+          "variables": {
+            "type": "object",
+            "description": "Mapping of variable name to its allowed type(s). Keys are variable names.",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "integer",
+                    "double",
+                    "boolean",
+                    "string"
+                  ],
+                  "description": "Single variable type."
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "integer",
+                      "double",
+                      "boolean",
+                      "string"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "Set of allowed types."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "flows": {
+      "type": "array",
+      "description": "List of flow definitions.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "message_delivery",
+          "maximum_message_delivery_time_ms",
+          "voting"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Flow name."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "PubSub",
+              "ReqRes"
+            ],
+            "description": "Flow communication pattern."
+          },
+          "publishers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Actor names that publish (required when type=PubSub)."
+          },
+          "subscribers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Actor names that subscribe (required when type=PubSub)."
+          },
+          "voting": {
+            "type": "boolean",
+            "description": "Enable voting on messages."
+          },
+          "moon": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "m",
+              "n"
+            ],
+            "properties": {
+              "m": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "description": "MOON (m-of-n) parameters."
+          },
+          "requester": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Actor initiating requests (required when type=ReqRes)."
+          },
+          "responder": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Actor responding to requests (required when type=ReqRes)."
+          },
+          "message": {
+            "type": "object",
+            "description": "Defines message variables and their allowed data types.",
+            "minProperties": 1,
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "integer",
+                    "double",
+                    "boolean",
+                    "string"
+                  ],
+                  "description": "Single variable type."
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "integer",
+                      "double",
+                      "boolean",
+                      "string"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "description": "Set of allowed types for the variable."
+                }
+              ]
+            }
+          },
+          "message_delivery": {
+            "type": "string",
+            "enum": [
+              "AtMostOnce",
+              "AtLeastOnce"
+            ],
+            "description": "Delivery guarantee."
+          },
+          "maximum_message_delivery_time_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Max end-to-end delivery time in milliseconds."
+          },
+          "inform_requestor_about_exceeded_delivery_time": {
+            "type": "boolean",
+            "description": "Whether to notify requester when delivery time is exceeded."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "PubSub"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "publishers",
+                "subscribers"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "ReqRes"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "requester",
+                "responder"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

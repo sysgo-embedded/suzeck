@@ -1,0 +1,14 @@
+// Generated from OCORA application manifest. Do not edit manually.
+
+#include "FlowMessageHeader.idl"
+
+module axlecounter_exit {
+  @final
+  @topic
+  struct Message {
+    @key OCORA::Flow::FlowMessageHeader header;
+    boolean counter_exit;
+    string axle_id;
+  };
+  typedef sequence<Message> MessageSeq;
+};

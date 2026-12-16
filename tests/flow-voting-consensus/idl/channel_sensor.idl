@@ -1,0 +1,26 @@
+// Generated from OCORA application manifest. Do not edit manually.
+module OCORA {
+  module Flow {
+    @final
+    struct FlowMessageHeader {
+      @key unsigned long flow_id;
+      unsigned long actor_id;
+      unsigned long replica_id;
+      unsigned long long seq;
+      unsigned long epoch;
+      long long platform_ts_ns;
+      unsigned long total_size;
+    };
+  };
+};
+
+module channel_sensor {
+  @final
+  @topic
+  struct Message {
+    @key OCORA::Flow::FlowMessageHeader header;
+    long counter;
+    string axle_id;
+  };
+  typedef sequence<Message> MessageSeq;
+};

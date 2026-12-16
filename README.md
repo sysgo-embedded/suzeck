@@ -1,6 +1,6 @@
 ![Header banner](./docs/images/header.png)
 
-## OCORA PI Middleware
+# OCORA PI Middleware
 This project provides a reference implementation of the [the OCORA PI Standard](https://github.com/OCORA-Public/Publications/blob/master/12_OCORA%20Release%20R6/OCORA-TWS03-030_SCP_Specification_of_the_PI_API_between_Application_and_Platform.pdf).   
 For details on the architectural design, interface specifications and building the middleware, please refer to the [Doxygen documentation](https://sysgo-embedded.github.io/suzeck/html).
 
@@ -56,15 +56,11 @@ cd suzeck
 | 'benchmarks-k8s-vs-k3s' | framework for benchmarking and comparing Kubernetes distributions |
 Root-level assets include `SuzECK_Project_Graphic.png`, `SuzECK_logo_white.png`, and project documentation below. The repository is under the [MIT License](LICENSE).
 
-# Other Suzeck-related work
+# More general view of SYSGO work in Suzeck
 
 <img src="/SuzECK_Project_Graphic.png" width="250">
 
-## Description:
-The networking of safety-critical systems in the rail sector, requires the use of intelligent and  safe and functional connectivity platforms, such as Cloud services. The Suzeck project creates a safe computing platform (SCP). A platform-independent application programming interface (PI API) is planned between safety-relevant areas in the rail sector and Cloud and Edge applications. This creates a safety layer and supports portability between applications from different providers. The safe computing platform is supported by a functional open source reference implementation and other proprietary safety adaptations. The project is based on the SCP PI standard, which was developed in collaboration with European railroads (Germany, France, Netherlands, Switzerland).
-
-## Project outcome: 
-Suzeck – Secure, safe, authorized & certifiable Edge & Cloud Key components – provides a safe compute platform for a decentralised environment, enabling a software infrastructure for the advanced usage of data processing resources from Cloud to Edge for safety-critical environments. The SuzECK project creates a safe computing platform (SCP), which includes a reference implementation of the platform-independent application programming interface (OCORA PI API https://github.com/OCORA-Public/Publications/blob/master/00_OCORA%20Latest%20Publications/Latest%20Release/OCORA-TWS03-030_SCP_Specification_of_the_PI_API_between_Application_and_Platform.pdf).
+The networking of safety-critical systems in the rail sector, requires the use of intelligent and  safe and functional connectivity platforms, such as Cloud services. The Suzeck project created a safe computing platform (SCP), with components based on the OCORA PI standard ([the OCORA PI Standard](https://github.com/OCORA-Public/Publications/blob/master/12_OCORA%20Release%20R6/OCORA-TWS03-030_SCP_Specification_of_the_PI_API_between_Application_and_Platform.pdf), which had been developed in collaboration with European railroads from Germany, France, Netherlands, Switzerland). What is shared above is a reference implementation of the platform-independent application programming interface (OCORA PI API) created for between safety-relevant areas in the rail sector and Cloud and Edge applications. This creates a safety layer and supports portability between applications from different providers. 
 
 ## Acknowlegdment
 The Suzeck project gratefully acknowledges (partial) public funding from the European Union NextGenerationEU within the Important Project of Common European Interest – Cloud Infrastructures and Services (IPCEI-CIS) under grant agreement 13IPC023.

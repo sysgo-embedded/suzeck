@@ -2,7 +2,7 @@
 
 ## OCORA PI Middleware
 This project provides a reference implementation of the [the OCORA PI Standard](https://github.com/OCORA-Public/Publications/blob/master/12_OCORA%20Release%20R6/OCORA-TWS03-030_SCP_Specification_of_the_PI_API_between_Application_and_Platform.pdf).   
-For details on the architectural design, interface specifications and building the middleware, please refer to the [Doxygen documentation](./docs/html/index.html).
+For details on the architectural design, interface specifications and building the middleware, please refer to the [Doxygen documentation](https://sysgo-embedded.github.io/suzeck/).
 
 ### Dependencies required for OCORA PI middleware
 

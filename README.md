@@ -35,8 +35,8 @@ Both machines must have the following software installed:
 To clone the project, run:
 
 ```bash
-git clone https://git.sysgo.com/enj/ocora-pi.git
-cd ocora-pi
+git clone https://github.com/sysgo-embedded/suzeck.git
+cd suzeck
 ```
 
 ## Build instructions
